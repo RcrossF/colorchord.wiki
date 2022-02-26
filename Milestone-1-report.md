@@ -16,15 +16,19 @@ This ended up being easy to overcome as someone had encountered a similar error 
 
 3. Auto add specific reviewers to PRs when they are made. This workflow is triggered by a pull request and adds michellejwatson, RcrossF, and owenjaques as reviewers to the pull request. It uses a GitHub personal token to add commits to the pull request and it is set to re-request reviews from the listed users each time commits are made to the pull request. This workflow is useful for continuous integration since when specific users need to be reviewing each new pull request it is useful to automate the requesting of reviews. This workflow uses madrapps/add-reviewers@v1 which is released under the MIT License so we have added a copy of this license to our repository. This workflow can be found [here](TODOlink) 
 
-## TODO: CI change scenario
-1. Change is committed and pull request is made for the change 
-* add screenshot 
-2. Workflow 1 is ran
-* add screenshot of build success 
-3. Workflow 3 is ran
-* add screenshot of the three users reviewer requests 
-4. After user approves the request, workflow 2 is ran
-* add screenshot of pull request labeled approved 
+## CI change scenario
+1. A change is committed and pull request is made for the change.
+2. The build workflows are automatically run and the project is compiled on each supported OS.
+
+![image](https://user-images.githubusercontent.com/48737488/155828998-c8c895da-87fc-4dfb-85cc-c0f6412c88d6.png)
+
+3. The workflow to add reviewers is run and reviewers are automatically added. 
+
+![image](https://user-images.githubusercontent.com/48737488/155829024-b7dc3c1a-7655-42eb-82f1-792598f1a8c1.png)
+
+4. After a user approves the request, the workflow to add a label is ran. 
+
+![image](https://user-images.githubusercontent.com/48737488/155829155-c6a00316-4d01-41ba-b2d1-99620d37eaa5.png)
 
 ## Work Log
 The work log for the entire project can be found in the activity tab [here](https://github.com/RcrossF/colorchord/projects/1) (Menu -> Activity) Although it is not fully reflective of the work done, since a lot of the tasks were done during group meetings where all members were attending and we were consulting with each other often. 
