@@ -1,8 +1,13 @@
 This project takes input sound captured from a laptop or embedded device, processes the signal to extract the notes being played, and offers a few cool ways to visualize the sound. It's all written in C to be extremely fast and lightweight, and to be able to run on the esp8266 microcontroller. We chose this project because it is cool, complex, has build scripts using make, and is not currently set up for continuous integration on GitHub. The original repo can be found [here](https://github.com/cnlohr/colorchord).
 
-## TODO: Migration to CI
-To migrate to CI, we first created a workflow to run the build scripts when a push or pull request is made which helps find any potential bugs or problems quicker to improve the speed that the software updates can be released and to allow these issues to be addressed sooner. This used matrix builds. 
-^TO DO: add the challenges and solutions that were needed to make this build workflow
+## Migration to CI
+To migrate to CI, we first created a workflow to run the build scripts when a push or pull request is made which helps find any potential bugs or problems quicker to improve the speed that the software updates can be released and to allow these issues to be addressed sooner. This used matrix builds to build on two different Ubuntu versions and Windows. 
+
+Since the original repo had instructions on how to build the project implementing the build scripts was fairly straightforward as it just required running the given commands and making sure that appropriate packages were installed beforehand. That being said, one challenge was encountered with building the Ubuntu versions. Initially an error was encountered as shown below. 
+
+![image](https://user-images.githubusercontent.com/48737488/155828698-0d8ee209-b0fe-4379-bfe2-a2e1959a7721.png)
+
+This ended up being easy to overcome as someone had encountered a similar error before who's fix was documented online in the issues of a repository using the same library the project we were working on uses [cntools/cnping/issues/73](https://github.com/cntools/cnping/issues/73)(cntools/cnping/issues/73). We were then able to successfully build the repository by adding an additional step to the workflow to run the fix as shown in [this commit](https://github.com/RcrossF/colorchord/commit/ee7bb5ebe656c862a80e31179358bcf2647a1d05).
 
 ## We created the following CI workflows:
 1. Run a matrix build for merged builds to build for linux and windows. This workflow can be found [here](https://github.com/RcrossF/colorchord/blob/master/.github/workflows/build.yml)
